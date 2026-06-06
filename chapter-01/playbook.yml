@@ -1,0 +1,10 @@
+---
+- hosts: 172.19.0.2
+  become: true
+  tasks: 
+    - name: Install nvi on container
+      ansible.builtin.apt:
+        update_cache: true
+        name:
+          - nvi
+        state: present

@@ -1,0 +1,17 @@
+# Application servers
+[app]
+172.19.0.3
+172.19.0.4
+
+# database server
+[db]
+172.19.0.2
+
+# group of group's
+[multi:children]
+app
+db
+
+# variable for all server that can ssh to server
+[multi:vars]
+ansible_ssh_user=root
