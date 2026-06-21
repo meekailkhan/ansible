@@ -1,0 +1,16 @@
+---
+- hosts: server
+  name: demostrate valute
+  
+  vars_files:
+    - "api_key.yml"
+
+  tasks:
+    - name: echo the env which was inject into env
+      shell: echo $API_KEY
+      environment:
+        API_KEY: "{{ api_key }}"
+      register: echo_result
+
+    - name: show the result
+      debug: var=echo_result.stdout

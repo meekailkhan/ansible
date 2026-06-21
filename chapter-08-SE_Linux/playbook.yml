@@ -1,0 +1,8 @@
+---
+- hosts: server
+  become: true
+
+  tasks:
+    - name: install sytemd
+      ansible.builtin.apt:
+        name: 

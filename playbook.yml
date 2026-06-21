@@ -1,0 +1,30 @@
+---
+- name: Install Apache
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Apache 
+      ansible.builtin.apt:
+        name:
+          - httpd
+          - httpd-devel
+        state: present
+    
+    - name: Copy configuration files
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "{{ item.dest }}"
+        owner: root
+        group: root
+        mode: 0644
+      with_items: 
+        - src: httpd.conf
+          dest: /etc/httpd/httpd.conf
+        - src: httpd-vhosts.conf
+          dest: /etc/httpd/httpd-vhosts.conf
+    - name: Make sure apache is started
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true

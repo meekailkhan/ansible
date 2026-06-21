@@ -1,0 +1,46 @@
+---
+- name: install
+  hosts: server
+  become: true
+
+  vars_files:
+    - vars.yml
+
+  pre_tasks:
+    - name: update cache
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+  handlers:
+    - name: restart solr on changes
+      ansible.builtin.service:
+        name: solr
+        state: restarted
+
+  tasks:
+    - name: uninstall java
+      ansible.builtin.apt:
+        name: openjdk-21-jdk
+        state: absent
+
+
+    - name: remove web dir contents
+      file: path="{{ download_dir }}/solr-10.0.0" state=absent
+        
+      with_fileglob:
+        - /tmp/*
+
+
+    - name: stop solr 
+      ansible.builtin.service:
+        name: solr
+        state: stopped
+        enabled: true
+
+    - name: remove  contents
+      file: path="{{ download_dir }}/solr-10.0.0.tgz" state=absent
+        
+      with_fileglob:
+        - /tmp/*
+        

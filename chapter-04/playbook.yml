@@ -1,0 +1,54 @@
+---
+- name: install
+  hosts: server
+  become: true
+
+  vars_files:
+    - vars.yml
+
+  pre_tasks:
+    - name: update cache
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+  handlers:
+    - name: restart solr on changes
+      ansible.builtin.service:
+        name: solr
+        state: restarted
+
+  tasks:
+    - name: install java
+      ansible.builtin.apt:
+        name: openjdk-21-jdk
+        state: present
+    - name: download solr zip files
+      ansible.builtin.get_url:
+        url: "https://www.apache.org/dyn/closer.lua/solr/solr/10.0.0/solr-10.0.0.tgz?action=download"
+        dest: "{{ download_dir }}/solr-{{ solr_version }}.tgz"
+        checksum: "{{ solr_checksum }}"
+
+    - name: expand solr
+      ansible.builtin.unarchive:
+        src: "{{ download_dir }}/solr-{{ solr_version }}.tgz"
+        dest: "{{ download_dir }}"
+        remote_src: true
+        creates: "{{ download_dir }}/solr-{{ solr_version }}/README.md"
+
+    - name: run solr installation script
+      ansible.builtin.command: >
+        {{ download_dir }}/solr-{{ solr_version }}/bin/install_solr_service.sh
+        {{ download_dir }}/solr-{{ solr_version }}.tgz
+        -i /opt
+        -d /var/solr
+        -u solr
+        -s solr
+        -p 8983
+      args:
+        creates: "{{ solr_dir }}/bin/solr"
+    - name: Ensure solr is running and enable at boot time
+      ansible.builtin.service:
+        name: solr
+        state: started
+        enabled: true

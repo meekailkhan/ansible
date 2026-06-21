@@ -1,0 +1,14 @@
+---
+- hosts: localhost
+  connection: local
+
+  roles:
+    - mywebserver
+    - geerlingguy.solr
+
+  tasks:
+    - name: echo example with roles
+      ansible.builtin.command:
+        echo this is example for roles
+
+  

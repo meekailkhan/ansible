@@ -1,0 +1,6 @@
+---
+download_dir: /tmp
+solr_dir: /opt/solr
+solr_version: 10.0.0
+solr_checksum: sha512:825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82
+# https://www.apache.org/dyn/closer.lua/solr/solr/10.0.0/solr-10.0.0.tgz?action=download
